@@ -1,1 +1,328 @@
-/* SkillSwap CSS Styles */
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: #faf7ff;
+    color: #34234a;
+}
+
+/* Navigation Bar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 20px 7%;
+    background: white;
+}
+
+.logo {
+    color: #8955c7;
+    font-size: 27px;
+}
+
+.nav-links {
+    display: flex;
+    list-style: none;
+    gap: 25px;
+}
+
+.nav-links a {
+    text-decoration: none;
+    color: #49365e;
+    font-weight: bold;
+}
+
+button {
+    padding: 12px 22px;
+    border: none;
+    border-radius: 25px;
+    cursor: pointer;
+    font-size: 14px;
+}
+
+.login-btn {
+    background: #eee4ff;
+    color: #7543b5;
+}
+
+.register-btn,
+.explore-btn {
+    background: #8955c7;
+    color: white;
+}
+
+/* Home Section */
+.hero {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 75px 8%;
+    min-height: 500px;
+}
+
+.hero-content {
+    max-width: 550px;
+}
+
+.hero-content h1 {
+    font-size: 45px;
+    line-height: 1.3;
+    color: #58347f;
+}
+
+.hero-content p {
+    margin: 20px 0;
+    line-height: 1.7;
+    color: #766a83;
+}
+
+.hero-image img {
+    width: 350px;
+    max-width: 100%;
+}
+
+/* About Section */
+.about,
+.skills {
+    text-align: center;
+    padding: 60px 8%;
+}
+
+.about p {
+    max-width: 650px;
+    margin: 20px auto;
+    line-height: 1.7;
+}
+
+/* Skills */
+.skill-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 20px;
+    margin-top: 30px;
+}
+
+.skill-card {
+    background: white;
+    padding: 25px;
+    border-radius: 15px;
+    box-shadow: 0 4px 15px #e7dafa;
+}
+
+/* Footer */
+footer {
+    background: #58347f;
+    color: white;
+    text-align: center;
+    padding: 20px;
+}
+
+
+/* ===== PROFESSIONAL HOME PAGE DESIGN ===== */
+
+html {
+    scroll-behavior: smooth;
+}
+
+.navbar {
+    position: sticky;
+    top: 0;
+    z-index: 100;
+    box-shadow: 0 3px 15px rgba(90, 50, 130, 0.08);
+}
+
+.nav-links a {
+    transition: 0.3s;
+}
+
+.nav-links a:hover {
+    color: #a16be0;
+}
+
+button {
+    transition: 0.3s;
+}
+
+button:hover {
+    transform: translateY(-3px);
+    opacity: 0.9;
+}
+
+/* Hero Section */
+
+.hero {
+    background: linear-gradient(
+        120deg,
+        #f4ebff,
+        #ffffff,
+        #eee4ff
+    );
+    min-height: 520px;
+}
+
+.hero-content h1 {
+    font-size: 48px;
+    font-weight: 800;
+}
+
+.hero-image img {
+    width: 400px;
+    max-width: 100%;
+}
+
+/* Section Headings */
+
+.about h2,
+.skills h2 {
+    color: #7543a5;
+    font-size: 32px;
+    margin-bottom: 20px;
+}
+
+/* Skill Cards */
+
+.skill-card {
+    min-width: 200px;
+    font-size: 17px;
+    font-weight: bold;
+    color: #68428b;
+    border: 1px solid #eee2ff;
+    transition: 0.3s;
+}
+
+.skill-card:hover {
+    transform: translateY(-8px);
+    box-shadow: 0 8px 25px #d9c3f5;
+    background: #f6efff;
+}
+
+/* Responsive Design */
+
+@media (max-width: 768px) {
+
+    .navbar {
+        flex-direction: column;
+        gap: 18px;
+    }
+
+    .nav-links {
+        flex-wrap: wrap;
+        justify-content: center;
+    }
+
+    .hero {
+        flex-direction: column;
+        text-align: center;
+        gap: 30px;
+        padding: 50px 6%;
+    }
+
+    .hero-content h1 {
+        font-size: 34px;
+    }
+
+    .hero-image img {
+        width: 280px;
+    }
+
+    .skill-card {
+        width: 100%;
+    }
+}
+
+
+/* HOW IT WORKS */
+
+.how-it-works {
+    padding: 70px 8%;
+    text-align: center;
+    background: #f4edff;
+}
+
+.how-it-works h2 {
+    color: #7543a5;
+    font-size: 32px;
+    margin-bottom: 15px;
+}
+
+.section-description {
+    color: #766a83;
+    margin-bottom: 35px;
+}
+
+.steps-container {
+    display: flex;
+    justify-content: center;
+    flex-wrap: wrap;
+    gap: 25px;
+}
+
+.step-card {
+    background: white;
+    padding: 30px 20px;
+    width: 280px;
+    border-radius: 18px;
+    box-shadow: 0 5px 20px #e0d1f5;
+    transition: 0.3s;
+}
+
+.step-card:hover {
+    transform: translateY(-8px);
+}
+
+.step-icon {
+    font-size: 42px;
+    margin-bottom: 15px;
+}
+
+.step-card h3 {
+    color: #7543a5;
+    margin-bottom: 12px;
+}
+
+.step-card p {
+    color: #766a83;
+    line-height: 1.6;
+}
+
+
+/* Student Illustration */
+
+.student-illustration {
+    width: 380px;
+    max-width: 100%;
+    min-height: 300px;
+    background: linear-gradient(135deg, #e8d5ff, #f8efff);
+    border-radius: 40px;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    box-shadow: 0 10px 30px #dfcef5;
+    text-align: center;
+}
+
+.student-illustration span {
+    font-size: 100px;
+}
+
+.student-illustration h2 {
+    color: #7543a5;
+    margin: 15px;
+}
+
+.student-illustration p {
+    color: #766a83;
+}
+
+.floating-icons {
+    font-size: 25px;
+    margin-top: 20px;
+}
+
