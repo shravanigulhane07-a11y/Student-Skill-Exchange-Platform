@@ -1,0 +1,135 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Admin Dashboard - SkillSwap</title>
+    <link rel="stylesheet" href="css/style.css">
+</head>
+<body>
+
+<header>
+    <h1>SkillSwap Admin</h1>
+    <nav>
+        <a href="admin.html">Dashboard</a>
+        <a href="index.html">Home</a>
+        <a href="login.html">Logout</a>
+    </nav>
+</header>
+
+<main>
+    <h2>Admin Dashboard</h2>
+    <p>Welcome Admin! Manage your Student Skill Exchange Platform.</p>
+
+    <section>
+        <h2>Platform Overview</h2>
+
+        <div>
+            <h3>Total Students</h3>
+            <h2>150</h2>
+        </div>
+
+        <div>
+            <h3>Total Skills</h3>
+            <h2>85</h2>
+        </div>
+
+        <div>
+            <h3>Total Lectures</h3>
+            <h2>20</h2>
+        </div>
+
+        <div>
+            <h3>Pending Requests</h3>
+            <h2>12</h2>
+        </div>
+    </section>
+
+    <section>
+        <h2>Manage Students</h2>
+        <p>View and manage registered students.</p>
+        <button>View Students</button>
+    </section>
+
+    <section>
+        <h2>Manage Skills</h2>
+        <p>View skills shared by students.</p>
+        <button>View Skills</button>
+    </section>
+
+    <section>
+        <h2>Upload New Lecture</h2>
+
+        <form>
+            <label>Lecture Title:</label><br>
+            <input type="text" placeholder="Enter lecture title" required>
+            <br><br>
+
+            <label>Lecture Description:</label><br>
+            <textarea placeholder="Enter lecture description" required></textarea>
+            <br><br>
+
+            <label>Lecture Video / Link:</label><br>
+            <input type="url" placeholder="Paste lecture video link" required>
+            <br><br>
+
+            <label>Lecture Category:</label><br>
+            <select required>
+                <option value="">Select Category</option>
+                <option>Programming</option>
+                <option>Web Development</option>
+                <option>Database</option>
+                <option>Other</option>
+            </select>
+            <br><br>
+
+            <label>Coins Required:</label><br>
+            <input type="number" min="1" placeholder="Enter coin amount" required>
+            <br><br>
+
+            <button type="submit">Upload Lecture</button>
+        </form>
+    </section>
+
+    <section>
+        <h2>Manage Uploaded Lectures</h2>
+
+        <div>
+            <h3>HTML Basics</h3>
+            <p>Category: Web Development</p>
+            <p>Cost: 50 Coins</p>
+            <button>Edit</button>
+            <button>Delete</button>
+        </div>
+
+        <div>
+            <h3>Python Programming</h3>
+            <p>Category: Programming</p>
+            <p>Cost: 200 Coins</p>
+            <button>Edit</button>
+            <button>Delete</button>
+        </div>
+    </section>
+
+    <section>
+        <h2>Manage Exchange Requests</h2>
+        <p>View student skill exchange requests.</p>
+        <button>View Requests</button>
+    </section>
+
+    <section>
+        <h2>Manage Notifications</h2>
+        <p>Send important announcements to students.</p>
+        <button>Send Notification</button>
+    </section>
+
+</main>
+
+<footer>
+    <p>© 2026 SkillSwap. All Rights Reserved.</p>
+</footer>
+
+<script src="js/script.js"></script>
+</body>
+</html>
