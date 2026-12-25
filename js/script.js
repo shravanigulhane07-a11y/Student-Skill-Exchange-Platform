@@ -1,1 +1,4 @@
-// SkillSwap JavaScript
+
+console.log("Welcome to SkillSwap!");
+
+
