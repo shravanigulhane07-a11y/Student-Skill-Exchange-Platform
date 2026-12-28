@@ -1,0 +1,4 @@
+{% extends "base.html" %}{% block body %}
+<h1>🪙 {{ balance }} Coins</h1><h2>Lectures</h2>{% for l in lectures %}<div class="card"><h3>{{ l.title }}</h3><p>{{ l.cost }} coins</p>{% if l in mine %}<p>Unlocked. {% if l.link %}<a href="{{ l.link }}">Watch</a>{% else %}Link coming soon.{% endif %}</p>{% else %}<form method="post" action="{% url 'unlock' l.pk %}">{% csrf_token %}<button>Unlock</button></form>{% endif %}</div>{% endfor %}
+<h2>History</h2>{% for h in history %}<p>{{ h.amount }} · {{ h.reason }}</p>{% empty %}<p>No transactions yet.</p>{% endfor %}
+{% endblock %}

@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<h1>🏅 My Badges</h1>{% for name,ok in badges %}<div class="card">{{ name }}: {{ ok|yesno:"Earned,Locked" }}</div>{% endfor %}
+{% endblock %}

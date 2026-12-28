@@ -1,0 +1,14 @@
+{% extends "base.html" %}
+{% block title %}My Skills · SkillSwap{% endblock %}
+{% block body %}
+<h1>My Skills</h1>
+<form method="post" class="card">
+    {% csrf_token %}{{ form.as_p }}
+    <button type="submit">Add Skill</button>
+</form>
+<div class="skill-grid">
+{% for s in skills %}
+    <div class="card"><h3>{{ s.name }}</h3><p>{{ s.category }} · {{ s.level }}</p><p>{{ s.description|default:"No description provided." }}</p></div>
+{% empty %}<p class="card">You have not added any skills yet.</p>{% endfor %}
+</div>
+{% endblock %}

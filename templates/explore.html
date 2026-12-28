@@ -1,0 +1,23 @@
+{% extends "base.html" %}
+{% block title %}Explore Skills · SkillSwap{% endblock %}
+{% block body %}
+<h1>Explore Skills</h1>
+<form class="card" method="get">
+    <input name="q" value="{{ q }}" placeholder="Search skills...">
+    <select name="category">
+        <option value="">All Categories</option>
+        {% for c,_ in categories %}<option {% if c == cat %}selected{% endif %}>{{ c }}</option>{% endfor %}
+    </select>
+    <button type="submit">Search</button>
+</form>
+<div class="skill-grid">
+{% for s in skills %}
+    <div class="card">
+        <h3>{{ s.name }}</h3>
+        <p>{{ s.category }} · {{ s.level }} · by {{ s.owner.first_name|default:s.owner.username }}</p>
+        <p>{{ s.description|default:"No description provided." }}</p>
+        <form method="post" action="{% url 'send_request' s.pk %}">{% csrf_token %}<button type="submit">Send Request</button></form>
+    </div>
+{% empty %}<p class="card">No skills found. Try another search.</p>{% endfor %}
+</div>
+{% endblock %}

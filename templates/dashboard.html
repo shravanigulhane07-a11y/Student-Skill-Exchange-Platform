@@ -1,0 +1,15 @@
+{% extends "base.html" %}
+{% block title %}Dashboard · SkillSwap{% endblock %}
+{% block body %}
+<h1>Welcome, {{ user.first_name|default:user.username }}!</h1>
+<div class="dashboard-grid">
+    <div class="card"><a href="{% url 'skills' %}">🎯 My Skills</a></div>
+    <div class="card"><a href="{% url 'explore' %}">🔍 Explore Skills</a></div>
+    <div class="card"><a href="{% url 'requests' %}">🤝 Exchange Requests</a></div>
+    <div class="card"><a href="{% url 'coins' %}">🪙 My Coins</a></div>
+    <div class="card"><a href="{% url 'badges' %}">🏅 Badges</a></div>
+    <div class="card"><a href="{% url 'leaderboard' %}">🏆 Leaderboard</a></div>
+    <div class="card"><a href="{% url 'notifications' %}">🔔 Notifications</a></div>
+    <div class="card"><a href="{% url 'profile' %}">👤 Profile</a></div>
+</div>
+{% endblock %}

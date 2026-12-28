@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<h1>🏆 Leaderboard</h1>{% for s in top %}<div class="card">{{ forloop.counter }}. {{ s.first_name|default:s.username }}: {{ s.earned }} coins earned</div>{% endfor %}
+{% endblock %}

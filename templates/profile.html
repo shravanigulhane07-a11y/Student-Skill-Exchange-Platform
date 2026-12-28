@@ -1,0 +1,3 @@
+{% extends "base.html" %}{% block body %}
+<h1>My Profile</h1><div class="card"><p>Name: {{ user.first_name }}</p><p>Email: {{ user.email }}</p><p>College: {{ p.college }}</p><p>Department: {{ p.department }}</p><p>Semester: {{ p.semester|default:"-" }}</p><p>Phone: {{ p.phone|default:"-" }}</p><p>Skills: {{ user.skills.all|join:", " }}</p><p>Coins: {{ balance }}</p></div><a href="{% url 'edit_profile' %}">Edit Profile</a>
+{% endblock %}

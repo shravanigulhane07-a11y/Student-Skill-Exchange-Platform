@@ -1,0 +1,7 @@
+{% extends "base.html" %}{% block body %}
+<h1>Exchange Requests</h1><h2>Received</h2>
+{% for r in received %}<div class="card"><h3>{{ r.sender.first_name }}</h3><p>Wants to learn: {{ r.skill.name }}</p><p>Offers: {{ r.sender.skills.all|join:", "|default:"nothing listed" }}</p><p>{{ r.status }}{% if r.rating %} · {{ r.rating.stars }}★ {{ r.rating.review }}{% endif %}</p>
+{% if r.status == "Pending" %}<form method="post" action="{% url 'act' r.pk 'accept' %}">{% csrf_token %}<button>Accept</button> <button formaction="{% url 'act' r.pk 'reject' %}">Reject</button></form>{% endif %}</div>{% empty %}<p>None yet.</p>{% endfor %}
+<h2>Sent</h2>{% for r in sent %}<div class="card"><h3>{{ r.skill.name }} from {{ r.skill.owner.first_name }}</h3><p>{{ r.status }}{% if r.status == "Accepted" %} · contact: {{ r.skill.owner.email }}{% endif %}</p>
+{% if r.status == "Accepted" %}<form method="post" action="{% url 'act' r.pk 'complete' %}">{% csrf_token %}<button>Mark Completed</button></form>{% elif r.status == "Completed" and not r.rating %}<form method="post" action="{% url 'act' r.pk 'rate' %}">{% csrf_token %}<select name="stars">{% for n in stars %}<option>{{ n }}</option>{% endfor %}</select> <input name="review" placeholder="Review"> <button>Rate</button></form>{% endif %}</div>{% empty %}<p>None yet.</p>{% endfor %}
+{% endblock %}

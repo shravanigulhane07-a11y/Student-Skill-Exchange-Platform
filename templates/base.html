@@ -1,0 +1,43 @@
+{% load static %}
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>{% block title %}SkillSwap{% endblock %}</title>
+    <link rel="stylesheet" href="{% static 'css/style.css' %}">
+</head>
+<body>
+    <header>
+        <nav class="app-nav" aria-label="Main navigation">
+            <a class="brand" href="{% url 'home' %}">SkillSwap <span>💜</span></a>
+            {% if user.is_authenticated %}
+            <div class="nav-links app-links">
+                <a href="{% url 'dashboard' %}">Dashboard</a>
+                <a href="{% url 'explore' %}">Explore</a>
+                <a href="{% url 'skills' %}">My Skills</a>
+                <a href="{% url 'requests' %}">Requests</a>
+                <a href="{% url 'coins' %}">Coins</a>
+                <a href="{% url 'profile' %}">Profile</a>
+                <form method="post" action="{% url 'logout' %}">{% csrf_token %}<button class="nav-logout" type="submit">Logout</button></form>
+            </div>
+            {% else %}
+            <div class="nav-links auth-links">
+                <a href="{% url 'login' %}">Login</a>
+                <a class="nav-register" href="{% url 'register' %}">Create Account</a>
+            </div>
+            {% endif %}
+        </nav>
+    </header>
+
+    <main class="app-main">
+        {% for message in messages %}
+        <div class="message-card {{ message.tags|default:'info' }}" role="status">{{ message }}</div>
+        {% endfor %}
+        {% block body %}{% endblock %}
+    </main>
+
+    <footer class="app-footer">© 2026 SkillSwap · Learn together</footer>
+    <script src="{% static 'js/script.js' %}"></script>
+</body>
+</html>
